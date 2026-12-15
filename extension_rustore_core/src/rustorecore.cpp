@@ -521,6 +521,10 @@ static dmExtension::Result AppFinalizeExtension(dmExtension::AppParams* params)
     return dmExtension::RESULT_OK;
 }
 
+#if defined(DM_PLATFORM_ANDROID)
+
+// The queue is filled only from Java, and it is read with dynamic_cast: it needs RTTI, while HTML5 builds the engine
+// with -fno-rtti, and the core did not compile there
 static void ProcessOneParam(QueueCallbackItem* item)
 {
     const char* channel = item->channel.c_str();
@@ -569,6 +573,8 @@ static void ProcessTwoParam(QueueCallbackItemTwoParams* item)
     }
 }
 
+#endif
+
 static dmExtension::Result FinalizeExtension(dmExtension::Params* params)
 {
     ChannelCallbackManager::Instance()->Clear();
@@ -579,6 +585,7 @@ static dmExtension::Result FinalizeExtension(dmExtension::Params* params)
 
 static dmExtension::Result UpdateExtension(dmExtension::Params* params)
 {
+#if defined(DM_PLATFORM_ANDROID)
     auto queue = QueueCallbackManager::Instance()->GetExexuteQueueCallback();
     
     while (!queue.empty())
@@ -593,6 +600,7 @@ static dmExtension::Result UpdateExtension(dmExtension::Params* params)
             ProcessTwoParam(twoParams);
         }
     }
+#endif
 
     return dmExtension::RESULT_OK;
 }

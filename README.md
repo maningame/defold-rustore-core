@@ -17,7 +17,7 @@
 Строкой в `[project] dependencies` Android-цели — в `platforms/<цель>/platform.settings`:
 
 ```ini
-dependencies#N = https://github.com/maningame/defold-rustore-core/archive/refs/tags/10.5.0-1.zip
+dependencies#N = https://github.com/maningame/defold-rustore-core/archive/refs/tags/10.5.0-2.zip
 ```
 
 - Defold не тянет зависимости библиотек сам: core прописывают в игре рядом с каждым модулем RuStore.
@@ -45,6 +45,8 @@ end)
 - Ядро собирается на всех платформах. У RuStore JNI-код открыт для любой платформы, и проект с ядром не
   собирался в редакторе; теперь он под `DM_PLATFORM_ANDROID`, а вне Android `rustorecore` — пустая таблица:
   вызовы держат за проверкой платформы.
+- Ядро собирается и для HTML5. Очередь событий из Java разбирается через `dynamic_cast`, а HTML5 Defold собирает без
+  RTTI (`-fno-rtti`), и с 10.5.0-1 веб-сборка с ядром падала; разбор очереди тоже под `DM_PLATFORM_ANDROID`.
 
 ## Обновление с GitFlic
 
@@ -53,7 +55,7 @@ end)
 ```
 node tools/rustore.js check                   # что нового у RuStore
 node tools/rustore.js update core             # папка с GitFlic поверх наших отличий
-node tools/rustore.js verify --bob <bob.jar>  # сборка под Linux, Windows, macOS и Android
+node tools/rustore.js verify --bob <bob.jar>  # сборка под Linux, Windows, macOS, Android, iOS, HTML5
 ```
 
 Откуда снята папка — `gitflic.json`. Отличия от GitFlic скрипт переносит трёхсторонним слиянием, конфликт —
