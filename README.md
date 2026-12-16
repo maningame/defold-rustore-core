@@ -17,7 +17,7 @@
 Строкой в `[project] dependencies` Android-цели — в `platforms/<цель>/platform.settings`:
 
 ```ini
-dependencies#N = https://github.com/maningame/defold-rustore-core/archive/refs/tags/10.5.0-2.zip
+dependencies#N = https://github.com/maningame/defold-rustore-core/archive/refs/tags/10.5.1.zip
 ```
 
 - Defold не тянет зависимости библиотек сам: core прописывают в игре рядом с каждым модулем RuStore.
@@ -46,7 +46,7 @@ end)
   собирался в редакторе; теперь он под `DM_PLATFORM_ANDROID`, а вне Android `rustorecore` — пустая таблица:
   вызовы держат за проверкой платформы.
 - Ядро собирается и для HTML5. Очередь событий из Java разбирается через `dynamic_cast`, а HTML5 Defold собирает без
-  RTTI (`-fno-rtti`), и с 10.5.0-1 веб-сборка с ядром падала; разбор очереди тоже под `DM_PLATFORM_ANDROID`.
+  RTTI (`-fno-rtti`), и веб-сборка с ядром падала; разбор очереди тоже под `DM_PLATFORM_ANDROID`.
 
 ## Обновление с GitFlic
 
@@ -59,8 +59,8 @@ node tools/rustore.js verify --bob <bob.jar>  # сборка под Linux, Windo
 ```
 
 Откуда снята папка — `gitflic.json`. Отличия от GitFlic скрипт переносит трёхсторонним слиянием, конфликт —
-только там, где RuStore поменял те же строки. Тег — версия SDK, наша правка поверх той же версии —
-`<версия>-1`, `<версия>-2`.
+только там, где RuStore поменял те же строки. Тег — версия по semver, без суффиксов: новый SDK — его номер,
+если он больше последнего тега, наша правка — следующий патч (`10.5.0` → `10.5.1`).
 
 Ядро одинаковое во всех плагинах RuStore; `check` предупредит, если разойдётся, — тогда
 `update core --from <проект с самым новым ядром>`. После нового тега ядра — `relink`: ссылки модулей
